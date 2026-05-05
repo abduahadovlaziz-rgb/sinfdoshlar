@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>41-maktab | 4-A sinf | 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                        'scale-in': 'scaleIn 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-20px)' } },
+                        fadeInUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        scaleIn: { '0%': { opacity: '0', transform: 'scale(0.9)' }, '100%': { opacity: '1', transform: 'scale(1)' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #09090b;
+            color: #ffffff;
+        }
+
+        ::selection {
+            background: rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card-hover {
+            transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            border-color: rgba(16, 185, 129, 0.2);
+            box-shadow: 0 20px 60px -15px rgba(16, 185, 129, 0.1);
+        }
+
+        .avatar-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #34d399;
+            letter-spacing: 2px;
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.03));
+            border: 1px solid rgba(16, 185, 129, 0.12);
+            transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 500ms;
+        }
+
+        .student-card:hover .avatar-box {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.25), rgba(16, 185, 129, 0.1));
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        .student-card:hover .avatar-box::before {
+            opacity: 1;
+        }
+
+        .avatar-big {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #34d399;
+            letter-spacing: 6px;
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.04));
+            border: 1px solid rgba(16, 185, 129, 0.18);
+        }
+
+        .photo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.08);
+            transition: all 500ms;
+            cursor: default;
+        }
+
+        .photo-placeholder:hover {
+            background: rgba(16, 185, 129, 0.03);
+            border-color: rgba(16, 185, 129, 0.15);
+        }
+
+        .photo-placeholder:hover iconify-icon {
+            color: #10b981;
+        }
+
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 300ms ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            transform: scale(0.9) translateY(20px);
+            transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #10b981;
+            transition: width 300ms ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .hero-bg {
+            background: radial-gradient(ellipse at top, rgba(16, 185, 129, 0.08), #09090b 70%);
+        }
+
+        .green-glow {
+            box-shadow: 0 0 60px -15px rgba(16, 185, 129, 0.15);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .badge-glow {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .number-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 600;
+            color: #52525b;
+        }
+
+        .featured-photo {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .featured-photo:hover {
+            border-color: rgba(16, 185, 129, 0.25);
+            box-shadow: 0 20px 60px -15px rgba(16, 185, 129, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .featured-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .featured-photo:hover img {
+            transform: scale(1.03);
+        }
+
+        .featured-photo .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(9, 9, 11, 0.75) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 400ms;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.25rem;
+        }
+
+        .featured-photo:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        .img-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 300ms ease;
+            cursor: zoom-out;
+        }
+
+        .img-modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .img-modal-overlay img {
+            max-width: 95%;
+            max-height: 90vh;
+            border-radius: 0.75rem;
+            box-shadow: 0 0 80px -20px rgba(16, 185, 129, 0.15);
+            transform: scale(0.9);
+            transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .img-modal-overlay.active img {
+            transform: scale(1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 h-14 flex items-center justify-between px-6"
+        style="backdrop-filter: blur(12px); background: rgba(9,9,11,0.8); border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <a href="#hero" class="flex items-center gap-2">
+            <div
+                class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                <iconify-icon icon="ph:graduation-cap-fill" class="text-emerald-400 text-sm"></iconify-icon>
+            </div>
+            <span class="text-sm font-semibold tracking-tight">41-maktab</span>
+            <span class="text-[10px] font-medium text-zinc-500 uppercase tracking-widest ml-1">4-A</span>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="#hero"
+                class="nav-link text-xs font-medium text-zinc-400 hover:text-white transition-colors duration-150">Bosh
+                sahifa</a>
+            <a href="#sinfdoshlar"
+                class="nav-link text-xs font-medium text-zinc-400 hover:text-white transition-colors duration-150">Sinfdoshlar</a>
+            <a href="#rasmlar"
+                class="nav-link text-xs font-medium text-zinc-400 hover:text-white transition-colors duration-150">Rasmlar</a>
+            <a href="#maktab"
+                class="nav-link text-xs font-medium text-zinc-400 hover:text-white transition-colors duration-150">Maktab</a>
+        </div>
+        <button onclick="toggleMobileMenu()" class="md:hidden text-zinc-400 hover:text-white transition-colors">
+            <iconify-icon icon="ph:list-bold" class="text-xl"></iconify-icon>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 hidden"
+        style="backdrop-filter: blur(40px); background: rgba(9,9,11,0.95);">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#hero" onclick="toggleMobileMenu()"
+                class="text-2xl font-medium text-zinc-300 hover:text-white transition-colors">Bosh sahifa</a>
+            <a href="#sinfdoshlar" onclick="toggleMobileMenu()"
+                class="text-2xl font-medium text-zinc-300 hover:text-white transition-colors">Sinfdoshlar</a>
+            <a href="#rasmlar" onclick="toggleMobileMenu()"
+                class="text-2xl font-medium text-zinc-300 hover:text-white transition-colors">Rasmlar</a>
+            <a href="#maktab" onclick="toggleMobileMenu()"
+                class="text-2xl font-medium text-zinc-300 hover:text-white transition-colors">Maktab</a>
+            <button onclick="toggleMobileMenu()" class="mt-8 text-zinc-500 hover:text-white transition-colors">
+                <iconify-icon icon="ph:x-bold" class="text-3xl"></iconify-icon>
+            </button>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero"
+        class="hero-bg min-h-screen flex flex-col items-center justify-center pt-20 px-6 relative overflow-hidden">
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-[100px] animate-pulse-slow">
+        </div>
+        <div class="absolute bottom-20 right-1/4 w-72 h-72 bg-blue-500/5 rounded-full blur-[80px] animate-pulse-slow"
+            style="animation-delay: 2s;"></div>
+        <div class="relative z-10 text-center max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 badge-glow"></span>
+                <span class="text-[10px] font-medium uppercase tracking-widest text-zinc-400">2025-2026 o'quv
+                    yili</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-semibold leading-[1.1] tracking-tight mb-6">
+                <span class="text-gradient">41-maktab</span><br>
+                <span class="text-emerald-400">4-A sinf</span>
+            </h1>
+            <p class="text-sm md:text-base text-zinc-400 leading-relaxed max-w-xl mx-auto mb-10">Bizning sinfimiz —
+                do'stlik, bilim va kelajak sari birgalikda qadam qo'yayotgan ajoyib jamoa.</p>
+            <div class="flex flex-wrap justify-center gap-6 mb-12">
+                <div class="glass rounded-xl px-6 py-4 text-center">
+                    <div class="text-2xl font-semibold text-emerald-400" id="studentCount">0</div>
+                    <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500 mt-1">O'quvchi</div>
+                </div>
+                <div class="glass rounded-xl px-6 py-4 text-center">
+                    <div class="text-2xl font-semibold text-white">2026</div>
+                    <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500 mt-1">Bitiruv yili</div>
+                </div>
+                <div class="glass rounded-xl px-6 py-4 text-center">
+                    <div class="text-2xl font-semibold text-white">41</div>
+                    <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500 mt-1">Maktab</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="#sinfdoshlar"
+                    class="inline-flex items-center gap-2 px-6 py-3 bg-white text-zinc-900 text-xs font-medium rounded-lg hover:bg-zinc-200 transition-colors duration-150">
+                    Sinfdoshlar <iconify-icon icon="ph:arrow-down-bold" class="text-sm"></iconify-icon>
+                </a>
+                <a href="#rasmlar"
+                    class="inline-flex items-center gap-2 px-6 py-3 glass text-zinc-300 text-xs font-medium rounded-lg hover:text-white hover:border-emerald-500/20 transition-all duration-300">
+                    Rasmlar <iconify-icon icon="ph:images-bold" class="text-sm"></iconify-icon>
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float">
+            <span class="text-[10px] uppercase tracking-widest text-zinc-600">Pastga aylantiring</span>
+            <iconify-icon icon="ph:caret-down" class="text-zinc-600 text-lg"></iconify-icon>
+        </div>
+    </section>
+
+    <!-- SINFDOSHLAR -->
+    <section id="sinfdoshlar" class="py-24 px-6 relative">
+        <div class="absolute top-0 right-0 w-80 h-80 bg-emerald-500/3 rounded-full blur-[100px]"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass mb-4">
+                    <iconify-icon icon="ph:users-three-fill" class="text-emerald-400 text-xs"></iconify-icon>
+                    <span class="text-[10px] font-medium uppercase tracking-widest text-zinc-400">Sinfdoshlar</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4 text-gradient">Bizning sinf jamoamiz
+                </h2>
+                <p class="text-sm text-zinc-500 max-w-md mx-auto">Har bir sinfdoshimizning sahifasini ko'rish uchun
+                    bosing</p>
+            </div>
+            <div class="max-w-md mx-auto mb-10">
+                <div class="relative">
+                    <iconify-icon icon="ph:magnifying-glass"
+                        class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-600 text-sm"></iconify-icon>
+                    <input type="text" id="searchInput" oninput="filterStudents()"
+                        placeholder="Ism yoki familya bo'yicha qidirish..."
+                        class="w-full pl-9 pr-4 py-2.5 rounded-lg bg-zinc-900/50 border border-white/5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/30 transition-colors">
+                </div>
+            </div>
+            <div id="studentsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            </div>
+            <div id="emptyState" class="hidden text-center py-16">
+                <iconify-icon icon="ph:user-x" class="text-4xl text-zinc-700 mb-4"></iconify-icon>
+                <p class="text-sm text-zinc-500">Hech narsa topilmadi</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RASMLAR -->
+    <section id="rasmlar" class="py-24 px-6 relative"
+        style="background: linear-gradient(to bottom, #09090b, #0c0c0e, #09090b);">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass mb-4">
+                    <iconify-icon icon="ph:camera-fill" class="text-emerald-400 text-xs"></iconify-icon>
+                    <span class="text-[10px] font-medium uppercase tracking-widest text-zinc-400">Rasmlar
+                        galereyasi</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4 text-gradient">Sinf hayotidan lavhalar
+                </h2>
+                <p class="text-sm text-zinc-500 max-w-md mx-auto">Bizning sinfimizning eng chiroyli lahzalari</p>
+            </div>
+
+            <!-- ★ 1. ASOSIY SINF HAYKALI ★ -->
+            <div class="mb-6" style="animation: fadeInUp 0.6s ease-out both;">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Sinf haykali —
+                        2025</span>
+                </div>
+                <div class="featured-photo" onclick="openImgModal(this.querySelector('img').src)">
+                    <img src="https://z-cdn-media.chatglm.cn/files/0c489428-a4a3-468b-b4ec-69e0ccaffffb.png?auth_key=1877997954-8711102a1bf84209a0bd769859c08a24-0-82c26646015b9fdbfabfbb36d5e34529"
+                        alt="41-maktab 4-A sinf sinf haykali">
+                    <div class="photo-overlay">
+                        <div>
+                            <div class="text-xs font-medium text-white mb-0.5">41-maktab · 4-A sinf</div>
+                            <div class="text-[10px] text-zinc-400">Sinf rahbari: Boyzakova Xurshida Abdvaliyevna</div>
+                        </div>
+                        <iconify-icon icon="ph:magnifying-glass-plus"
+                            class="absolute top-4 right-4 text-white/60 text-xl"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ★ 2. SINF ICHIDAGI GURUH RASMLARI ★ -->
+            <div class="mb-6" style="animation: fadeInUp 0.6s ease-out 0.15s both;">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    <span class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Sinf ichidagi guruh
+                        rasmlari</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="featured-photo h-64 md:h-80" onclick="openImgModal(this.querySelector('img').src)">
+                        <img src="https://z-cdn-media.chatglm.cn/files/bd397597-4239-4383-a4ac-5d78c40ea8f9.png?auth_key=1877998290-a3e0feb34f324ad8aaf905a11122b74e-0-33d175ec60b0fe53e4441f61025044f5"
+                            alt="Sinf guruh rasmlari">
+                        <div class="photo-overlay">
+                            <div>
+                                <div class="text-xs font-medium text-white mb-0.5">Guruh rasmlari</div>
+                                <div class="text-[10px] text-zinc-400">Sinfdoshlar bilan birga</div>
+                            </div>
+                            <iconify-icon icon="ph:magnifying-glass-plus"
+                                class="absolute top-4 right-4 text-white/60 text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                    <div class="featured-photo h-64 md:h-80" onclick="openImgModal(this.querySelector('img').src)">
+                        <img src="https://z-cdn-media.chatglm.cn/files/bd397597-4239-4383-a4ac-5d78c40ea8f9.png?auth_key=1877998290-a3e0feb34f324ad8aaf905a11122b74e-0-33d175ec60b0fe53e4441f61025044f5"
+                            alt="Sinf guruh rasmlari" style="object-position: top;">
+                        <div class="photo-overlay">
+                            <div>
+                                <div class="text-xs font-medium text-white mb-0.5">Guruh rasmlari</div>
+                                <div class="text-[10px] text-zinc-400">Maktab hayotidan lahzalar</div>
+                            </div>
+                            <iconify-icon icon="ph:magnifying-glass-plus"
+                                class="absolute top-4 right-4 text-white/60 text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ★ 3. MAKTAB BINOSI OLDIDA ★ -->
+            <div class="mb-10" style="animation: fadeInUp 0.6s ease-out 0.3s both;">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                    <span class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Maktab binosi oldida —
+                        guruh rasmlari</span>
+                </div>
+                <div class="featured-photo" onclick="openImgModal(this.querySelector('img').src)">
+                    <img src="https://z-cdn-media.chatglm.cn/files/787d7ee5-af0e-428e-9157-04a8f0cdcee5.png?auth_key=1877998591-924b168c3c88412fa661130b678d9d61-0-496312df9ab514773216bfec36cf74ac"
+                        alt="Maktab binosi oldidagi guruh rasmlari">
+                    <div class="photo-overlay">
+                        <div>
+                            <div class="text-xs font-medium text-white mb-0.5">41-maktab · Xush kelibsiz!</div>
+                            <div class="text-[10px] text-zinc-400">Maktab oldi, zinapoyalar va hovlida</div>
+                        </div>
+                        <iconify-icon icon="ph:magnifying-glass-plus"
+                            class="absolute top-4 right-4 text-white/60 text-xl"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <div id="photosGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"></div>
+        </div>
+    </section>
+
+    <!-- MAKTAB -->
+    <section id="maktab" class="py-24 px-6 relative">
+        <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-blue-500/3 rounded-full blur-[100px]"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass mb-4">
+                    <iconify-icon icon="ph:building-fill" class="text-emerald-400 text-xs"></iconify-icon>
+                    <span class="text-[10px] font-medium uppercase tracking-widest text-zinc-400">Maktab
+                        ma'lumotlari</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4 text-gradient">41-sonli maktab</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                            <iconify-icon icon="ph:flag-banner-fill" class="text-emerald-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Maktab
+                                direktori</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-medium tracking-tight mb-1">Quvchiyeva Nortoji Jumayevna</h3>
+                    <p class="text-xs text-zinc-500">41-sonli umumta'lim maktabi direktori</p>
+                </div>
+                <div class="glass rounded-2xl p-6 card-hover green-glow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                            <iconify-icon icon="ph:book-open-text-fill" class="text-emerald-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Sinf rahbari
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-medium tracking-tight mb-1">Boyzakova Xurshida Abdivalievna</h3>
+                    <p class="text-xs text-zinc-500">4-A sinf rahbari</p>
+                </div>
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center"><iconify-icon
+                                icon="ph:map-pin-fill" class="text-blue-400"></iconify-icon></div>
+                        <div>
+                            <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Manzil</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-zinc-300">41-sonli maktab, Shahar</p>
+                </div>
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center">
+                            <iconify-icon icon="ph:phone-fill" class="text-purple-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Aloqa</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-zinc-300">Maktab raqami: +998 XX XXX XX XX</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div
+                    class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                    <iconify-icon icon="ph:graduation-cap-fill" class="text-emerald-400 text-xs"></iconify-icon>
+                </div>
+                <span class="text-sm font-semibold">41-maktab · 4-A sinf</span>
+            </div>
+            <p class="text-xs text-zinc-600">© 2025 4-A sinf. Barcha huquqlar himoyalangan.</p>
+            <p class="text-[10px] text-zinc-700 mt-2">2026-yil bitiruvchilari 💚</p>
+        </div>
+    </footer>
+
+    <!-- STUDENT MODAL -->
+    <div id="studentModal" class="modal-overlay fixed inset-0 z-[60] flex items-center justify-center p-4"
+        style="background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);">
+        <div class="modal-content glass rounded-2xl max-w-md w-full overflow-hidden relative">
+            <button onclick="closeModal()"
+                class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-zinc-900/80 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/20 transition-all duration-150">
+                <iconify-icon icon="ph:x-bold" class="text-sm"></iconify-icon>
+            </button>
+            <div class="relative h-56 md:h-64 overflow-hidden">
+                <div id="modalAvatar" class="avatar-big absolute inset-0 text-6xl"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-6 right-6">
+                    <div class="text-[10px] font-medium uppercase tracking-widest text-emerald-400 mb-1">4-A sinf
+                        o'quvchisi</div>
+                    <h3 id="modalName" class="text-2xl font-semibold tracking-tight"></h3>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center flex-shrink-0">
+                        <iconify-icon icon="ph:user-fill" class="text-emerald-400 text-sm"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Ism Familya</div>
+                        <div id="modalFullName" class="text-sm font-medium text-zinc-200"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center flex-shrink-0">
+                        <iconify-icon icon="ph:cake-fill" class="text-emerald-400 text-sm"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Tug'ilgan kuni
+                        </div>
+                        <div id="modalBirthday" class="text-sm font-medium text-zinc-200"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center flex-shrink-0">
+                        <iconify-icon icon="ph:buildings-fill" class="text-emerald-400 text-sm"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Maktab</div>
+                        <div class="text-sm font-medium text-zinc-200">41-sonli umumta'lim maktabi</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center flex-shrink-0">
+                        <iconify-icon icon="ph:book-open-fill" class="text-emerald-400 text-sm"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Sinf</div>
+                        <div class="text-sm font-medium text-zinc-200">4-A sinf (2025-2026)</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center flex-shrink-0">
+                        <iconify-icon icon="ph:hash-fill" class="text-emerald-400 text-sm"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-medium uppercase tracking-widest text-zinc-500">Raqam</div>
+                        <div id="modalNumber" class="text-sm font-medium text-zinc-200"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE LIGHTBOX MODAL -->
+    <div id="imgModal" class="img-modal-overlay" onclick="closeImgModal()">
+        <img id="imgModalSrc" src="" alt="Rasm">
+        <button
+            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-zinc-900/80 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/20 transition-all duration-150"
+            onclick="closeImgModal()">
+            <iconify-icon icon="ph:x-bold" class="text-lg"></iconify-icon>
+        </button>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const students = [
+            { id: 1, num: "01", firstName: "Madina", lastName: "Umarova", initials: "UM", birthday: "—" },
+            { id: 2, num: "02", firstName: "Shoxrux", lastName: "Safarov", initials: "SS", birthday: "—" },
+            { id: 3, num: "03", firstName: "Diyora", lastName: "Xudoyqulova", initials: "XD", birthday: "—" },
+            { id: 4, num: "04", firstName: "Ayyubxon", lastName: "Pulatov", initials: "PA", birthday: "—" },
+            { id: 5, num: "05", firstName: "Munisa", lastName: "Odilova", initials: "OM", birthday: "—" },
+            { id: 6, num: "06", firstName: "Abdulbosit", lastName: "Naimov", initials: "NA", birthday: "—" },
+            { id: 7, num: "07", firstName: "Marjona", lastName: "Aminova", initials: "AM", birthday: "—" },
+            { id: 8, num: "08", firstName: "Jonibek", lastName: "Zairov", initials: "ZJ", birthday: "—" },
+            { id: 9, num: "09", firstName: "Saidkamoixon", lastName: "Xamidxonov", initials: "XS", birthday: "—" },
+            { id: 10, num: "10", firstName: "Robiyabonu", lastName: "Abdullayeva", initials: "AR", birthday: "—" },
+            { id: 11, num: "11", firstName: "Abdimo'min", lastName: "Burxonov", initials: "BA", birthday: "—" },
+            { id: 12, num: "12", firstName: "Farangiz", lastName: "Muhammadiyeva", initials: "MF", birthday: "—" },
+            { id: 13, num: "13", firstName: "Shoxjahon", lastName: "Utkirov", initials: "US", birthday: "—" },
+            { id: 14, num: "14", firstName: "Madina", lastName: "Nabiyeva", initials: "NM", birthday: "—" },
+            { id: 15, num: "15", firstName: "Abdulaziz", lastName: "Abduaxadov", initials: "AA", birthday: "—" },
+            { id: 16, num: "16", firstName: "Farangiz", lastName: "Ismoilova", initials: "IF", birthday: "—" },
+            { id: 17, num: "17", firstName: "Jasur", lastName: "Rustamov", initials: "RJ", birthday: "—" },
+            { id: 18, num: "18", firstName: "Malikabonu", lastName: "Sodiqjonova", initials: "SM", birthday: "—" },
+            { id: 19, num: "19", firstName: "E'zoza", lastName: "Olimova", initials: "OE", birthday: "—" },
+            { id: 20, num: "20", firstName: "Javoxir", lastName: "Murodillayev", initials: "MJ", birthday: "—" },
+            { id: 21, num: "21", firstName: "Dinaraxon", lastName: "Oblakulova", initials: "OD", birthday: "—" },
+            { id: 22, num: "22", firstName: "Alinur", lastName: "Aslamxonov", initials: "AA", birthday: "—" },
+            { id: 23, num: "23", firstName: "Muhammadjon", lastName: "Qilichboyev", initials: "QM", birthday: "—" },
+            { id: 24, num: "24", firstName: "Umidjon", lastName: "Zulqaynarov", initials: "ZU", birthday: "—" },
+            { id: 25, num: "25", firstName: "Saidkamol", lastName: "Santirov", initials: "SS", birthday: "—" },
+            { id: 26, num: "26", firstName: "Shaxruzjon", lastName: "Abdusamatov", initials: "AS", birthday: "—" },
+            { id: 27, num: "27", firstName: "Alishan", lastName: "Ansarov", initials: "AA", birthday: "—" },
+            { id: 28, num: "28", firstName: "Zafarjon", lastName: "Orifjonov", initials: "OZ", birthday: "—" },
+            { id: 29, num: "29", firstName: "Maqsud", lastName: "Suyinboyev", initials: "SM", birthday: "—" },
+        ];
+
+        function renderStudents(list) {
+            const grid = document.getElementById('studentsGrid');
+            const empty = document.getElementById('emptyState');
+            if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+            empty.classList.add('hidden');
+            grid.innerHTML = list.map((s, i) => `
+                <div class="student-card glass rounded-xl overflow-hidden cursor-pointer card-hover" onclick="openModal(${s.id})" style="animation: fadeInUp 0.5s ease-out ${i * 0.03}s both;">
+                    <div class="relative h-44 sm:h-52">
+                        <div class="avatar-box absolute inset-3 rounded-xl text-3xl sm:text-4xl">
+                            <span style="position:relative;z-index:1;">${s.initials}</span>
+                        </div>
+                        <span class="number-badge">${s.num}</span>
+                    </div>
+                    <div class="p-3 border-t border-white/5">
+                        <p class="text-xs font-medium text-white truncate">${s.firstName}</p>
+                        <p class="text-[10px] text-zinc-500 truncate">${s.lastName}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPhotos() {
+            const grid = document.getElementById('photosGrid');
+            const items = [
+                { icon: "ph:users", label: "Sinf rasmi" },
+                { icon: "ph:chalkboard-teacher", label: "Dars jarayoni" },
+                { icon: "ph:balloon", label: "Bayram" },
+                { icon: "ph:tree", label: "Sayohat" },
+                { icon: "ph:trophy", label: "Musobaqa" },
+                { icon: "ph:book-open", label: "Kitobxonlik" },
+                { icon: "ph:palette", label: "Chizish darsi" },
+                { icon: "ph:music-note", label: "Musiqa darsi" },
+            ];
+            grid.innerHTML = items.map((p, i) => `
+                <div class="photo-placeholder rounded-xl h-40 sm:h-48 md:h-56" style="animation: fadeInUp 0.5s ease-out ${i * 0.05}s both;">
+                    <iconify-icon icon="${p.icon}" class="text-3xl text-zinc-700 transition-colors duration-500"></iconify-icon>
+                    <span class="text-[10px] font-medium text-zinc-600 uppercase tracking-widest">${p.label}</span>
+                    <span class="text-[9px] text-zinc-700">Tez orada</span>
+                </div>
+            `).join('');
+        }
+
+        function filterStudents() {
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            renderStudents(q ? students.filter(s => (s.firstName + ' ' + s.lastName).toLowerCase().includes(q)) : students);
+        }
+
+        function openModal(id) {
+            const s = students.find(x => x.id === id); if (!s) return;
+            document.getElementById('modalAvatar').textContent = s.initials;
+            document.getElementById('modalName').textContent = s.firstName + ' ' + s.lastName;
+            document.getElementById('modalFullName').textContent = s.firstName + ' ' + s.lastName;
+            document.getElementById('modalBirthday').textContent = s.birthday;
+            document.getElementById('modalNumber').textContent = '#' + s.num;
+            document.getElementById('studentModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() { document.getElementById('studentModal').classList.remove('active'); document.body.style.overflow = ''; }
+
+        document.getElementById('studentModal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); closeImgModal(); } });
+
+        function openImgModal(src) {
+            document.getElementById('imgModalSrc').src = src;
+            document.getElementById('imgModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImgModal() {
+            document.getElementById('imgModal').classList.remove('active');
+            if (!document.getElementById('studentModal').classList.contains('active')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function toggleMobileMenu() {
+            const m = document.getElementById('mobileMenu');
+            m.classList.toggle('hidden');
+            document.body.style.overflow = m.classList.contains('hidden') ? '' : 'hidden';
+        }
+
+        function animateCounter(el, target) {
+            let c = 0; const step = Math.ceil(target / 25);
+            const iv = setInterval(() => { c += step; if (c >= target) { c = target; clearInterval(iv); } el.textContent = c; }, 60);
+        }
+        const counterEl = document.getElementById('studentCount');
+        let counted = false;
+        new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting && !counted) { counted = true; animateCounter(counterEl, students.length); } });
+        }, { threshold: 0.5 }).observe(counterEl);
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            sections.forEach(s => { if (scrollY >= s.offsetTop - 100) cur = s.id; });
+            navLinks.forEach(l => { l.classList.remove('active'); if (l.getAttribute('href') === '#' + cur) l.classList.add('active'); });
+        });
+
+        renderStudents(students);
+        renderPhotos();
+    </script>
+</body>
+
+</html>
